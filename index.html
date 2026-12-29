@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-accent="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nguyễn Tiến Đạt — Trang Liên Hệ Cá Nhân</title>
+  <meta name="description" content="Trang thông tin liên hệ cá nhân chính thức của Nguyễn Tiến Đạt." />
+  <meta name="theme-color" content="#040711" />
+
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="https://github.com/datnguyen632009.png" />
+  <link rel="apple-touch-icon" href="https://github.com/datnguyen632009.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="bg-grid"></div>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-pill">
+        <img src="https://github.com/datnguyen632009.png" alt="Avatar" class="mini-avatar" />
+        <span id="timeGreeting">Trang Liên Hệ Cá Nhân</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="accent-picker hide-sm" title="Đổi màu chủ đạo">
+          <button type="button" class="accent-dot active" data-set-accent="emerald" style="--dot:#10b981" aria-label="Xanh ngọc"></button>
+          <button type="button" class="accent-dot" data-set-accent="sky" style="--dot:#38bdf8" aria-label="Xanh biển"></button>
+          <button type="button" class="accent-dot" data-set-accent="violet" style="--dot:#a855f7" aria-label="Tím neon"></button>
+          <button type="button" class="accent-dot" data-set-accent="amber" style="--dot:#f59e0b" aria-label="Vàng kim"></button>
+        </div>
+
+        <button class="cmd-trigger" id="cmdTrigger" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="hide-sm" data-i18n="search_btn">Tìm nhanh</span>
+          <kbd class="hide-sm">Ctrl K</kbd>
+        </button>
+
+        <button class="qr-pill-btn" id="qrBtn" type="button" title="Mở mã QR MB Bank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3v1h-3zm-4 4h1v3h-1z"/></svg>
+          <span data-i18n="qr_btn">Mã QR</span>
+        </button>
+
+        <button class="icon-btn" id="langToggle" type="button" title="Chuyển ngôn ngữ VI / EN">VI</button>
+        <button class="icon-btn" id="themeToggle" type="button" title="Đổi giao diện Sáng / Tối">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bento Grid -->
+    <main class="bento-grid">
+      <!-- 1. Hero Personal Card -->
+      <section id="profile" class="card hero-glow spotlight reveal-on-scroll col-span-8 hero-card">
+        <div class="hero-top">
+          <div class="avatar-ring">
+            <img src="https://github.com/datnguyen632009.png" alt="Nguyễn Tiến Đạt" class="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="avatar-fallback">ĐN</div>
+          </div>
+
+          <div class="hero-identity">
+            <div class="name-row">
+              <h1>Nguyễn Tiến Đạt</h1>
+              <span class="verified-badge" title="Tài khoản chính chủ">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 4.2 6.2 4 5.5 7.2 2.5 9l1.2 3-1.2 3 3 1.8.7 3.2 3.3-.2L12 22l2.5-2.2 3.3.2.7-3.2 3-1.8-1.2-3 1.2-3-3-1.8-.7-3.2-3.3.2L12 2zm-1.1 13.8-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6z"/></svg>
+              </span>
+            </div>
+            <p class="typing-line">
+              <span id="typingText">Trang Liên Hệ Cá Nhân</span><span class="cursor">|</span>
+            </p>
+            <div class="meta-pills">
+              <span class="meta-pill">Vietnam • GMT+7</span>
+              <span class="meta-pill">@datnttd01666</span>
+              <span class="meta-pill accent-pill">MB Bank • 0914340309</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="hero-bio" data-i18n="bio">
+          Chào mừng bạn đến với trang thông tin liên hệ chính thức của <strong>Nguyễn Tiến Đạt</strong>. Toàn bộ mạng xã hội, số điện thoại, hộp thư Gmail và thông tin chuyển khoản MB Bank đều được tổng hợp đầy đủ tại đây để bạn kết nối nhanh chóng và chính xác nhất.
+        </p>
+
+        <div class="cta-row">
+          <a href="#contact" class="btn-primary">
+            <span data-i18n="cta_msg">Gửi Gmail trực tiếp</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <button type="button" class="btn-secondary" id="openBankQrBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span data-i18n="cta_bank">VietQR MB Bank</span>
+          </button>
+          <button type="button" class="btn-secondary" id="downloadVcf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span data-i18n="cta_vcf">Lưu danh bạ</span>
+          </button>
+          <button type="button" class="btn-secondary" id="shareBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span data-i18n="cta_share">Chia sẻ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Direct Info & Live Clock -->
+      <section class="card spotlight reveal-on-scroll col-span-4 direct-card">
+        <div class="card-head">
+          <span class="section-label" data-i18n="direct_label">Thông tin liên hệ</span>
+          <span class="clock-badge" id="localClock">--:--:--</span>
+        </div>
+
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-meta">
+              <small data-i18n="phone_label">Di động / Zalo</small>
+              <strong>0914 340 309</strong>
+            </div>
+            <button type="button" class="copy-mini" data-copy="0914340309">Copy</button>
+          </div>
+
+          <div class="info-item">
+            <div class="info-meta">
+              <small data-i18n="email_personal">Email chính</small>
+              <strong>datnguyen632009@gmail.com</strong>
+            </div>
+            <button type="button" class="copy-mini" data-copy="datnguyen632009@gmail.com">Copy</button>
+          </div>
+
+          <div class="info-item">
+            <div class="info-meta">
+              <small data-i18n="email_work">Email phụ</small>
+              <strong>datnttd01666@gmail.com</strong>
+            </div>
+            <button type="button" class="copy-mini" data-copy="datnttd01666@gmail.com">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Quick Highlights Strip -->
+      <section class="reveal-on-scroll col-span-12 stats-strip">
+        <div class="stat-pill">
+          <span class="stat-value">10+</span>
+          <span class="stat-label" data-i18n="stat_channels">Kênh chính chủ</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">App</span>
+          <span class="stat-label" data-i18n="stat_app">Mở thẳng ứng dụng</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">24/7</span>
+          <span class="stat-label" data-i18n="stat_qr">VietQR MB Bank</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">1-Tap</span>
+          <span class="stat-label" data-i18n="stat_vcf">Lưu danh bạ vCard</span>
+        </div>
+      </section>
+
+      <!-- 4. All 10 Social & Direct Channels -->
+      <section id="socials" class="card spotlight reveal-on-scroll col-span-12">
+        <div class="card-head">
+          <span class="section-label" data-i18n="social_label">Mạng xã hội &amp; Kênh kết nối</span>
+          <span class="muted-hint" data-i18n="social_hint">Trên điện thoại tự động mở ứng dụng</span>
+        </div>
+
+        <div class="social-grid">
+          <a class="social-card" style="--brand: #1877f2"
+             href="https://www.facebook.com/datnttd01666"
+             data-app-ios="fb://profile?id=datnttd01666"
+             data-app-android="intent://www.facebook.com/datnttd01666#Intent;package=com.facebook.katana;scheme=https;end"
+             target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+            </div>
+            <div class="social-text"><strong>Facebook</strong><span>@datnttd01666</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #0068ff" href="https://zalo.me/0914340309" target="_blank" rel="noopener">
+            <div class="social-icon"><strong style="font-size: 0.85rem;">Zalo</strong></div>
+            <div class="social-text"><strong>Zalo</strong><span>0914 340 309</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #ff0050"
+             href="https://www.tiktok.com/@tdat632009"
+             data-app-ios="snssdk1233://user/profile/@tdat632009"
+             data-app-android="intent://www.tiktok.com/@tdat632009#Intent;package=com.ss.android.ugc.trill;scheme=https;end"
+             target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+            </div>
+            <div class="social-text"><strong>TikTok</strong><span>@tdat632009</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #e1306c"
+             href="https://www.instagram.com/datnttd01666/"
+             data-app-ios="instagram://user?username=datnttd01666"
+             data-app-android="intent://instagram.com/_u/datnttd01666/#Intent;package=com.instagram.android;scheme=https;end"
+             target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-2.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg>
+            </div>
+            <div class="social-text"><strong>Instagram</strong><span>@datnttd01666</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #a855f7"
+             href="https://www.threads.net/@datnttd01666"
+             data-app-ios="barcelona://user?username=datnttd01666"
+             data-app-android="intent://www.threads.net/@datnttd01666#Intent;package=com.instagram.barcelona;scheme=https;end"
+             target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12a7 7 0 1 0-3 5.74M12 8.5a3.5 3.5 0 1 0 3.5 3.5v1a2 2 0 0 0 4 0v-1"/></svg>
+            </div>
+            <div class="social-text"><strong>Threads</strong><span>@datnttd01666</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #f8fafc" href="https://github.com/datnguyen632009" target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </div>
+            <div class="social-text"><strong>GitHub</strong><span>@datnguyen632009</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #0a66c2"
+             href="https://www.linkedin.com/in/ti%E1%BA%BFn-%C4%91%E1%BA%A1t-nguy%E1%BB%85n-1441423a7"
+             data-app-ios="linkedin://in/tiến-đạt-nguyễn-1441423a7"
+             data-app-android="intent://www.linkedin.com/in/ti%E1%BA%BFn-%C4%91%E1%BA%A1t-nguy%E1%BB%85n-1441423a7#Intent;package=com.linkedin.android;scheme=https;end"
+             target="_blank" rel="noopener">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4V9z"/></svg>
+            </div>
+            <div class="social-text"><strong>LinkedIn</strong><span>Tiến Đạt Nguyễn</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #10b981" href="tel:0914340309">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="social-text"><strong data-i18n="call_now">Gọi trực tiếp</strong><span>0914 340 309</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #22c55e" href="sms:0914340309">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="social-text"><strong data-i18n="sms_now">Nhắn tin SMS</strong><span>0914 340 309</span></div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="social-card" style="--brand: #ea4335" href="mailto:datnguyen632009@gmail.com">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="social-text"><strong>Gmail App</strong><span>datnguyen632009</span></div>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Premium 3D MB Bank Card with Official CDN Logo -->
+      <section id="bank" class="card spotlight reveal-on-scroll col-span-5 bank-section">
+        <div class="card-head">
+          <span class="section-label" data-i18n="bank_label">Thông tin ngân hàng</span>
+          <span class="live-badge">VietQR 24/7</span>
+        </div>
+
+        <div class="bank-card-stage">
+          <div class="virtual-bank-card" id="tiltBankCard">
+            <div class="bank-shine" id="bankShine"></div>
+            <div class="bank-card-top">
+              <div class="bank-logo-badge">
+                <img src="https://cdn.vietqr.io/img/MB.png" alt="MB Bank Logo" class="mb-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                <span class="mb-logo-fallback">MB BANK</span>
+              </div>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            </div>
+
+            <div class="bank-mid">
+              <div class="emv-chip"></div>
+              <span class="bank-chip">NAPAS 24/7</span>
+            </div>
+
+            <div class="bank-number">0914 340 309</div>
+
+            <div class="bank-card-bottom">
+              <div>
+                <small>CHỦ TÀI KHOẢN</small>
+                <strong>NGUYEN TIEN DAT</strong>
+              </div>
+              <button type="button" class="copy-bank-btn" data-copy="0914340309">Copy STK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bank-quick-actions">
+          <button type="button" class="btn-primary" id="openQrFromCard" style="flex: 1; justify-content: center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3v1h-3zm-4 4h1v3h-1z"/></svg>
+            <span data-i18n="open_qr_card">Tạo mã QR chuyển khoản</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. Bulletproof Real Gmail Form -->
+      <section id="contact" class="card spotlight reveal-on-scroll col-span-7">
+        <div class="card-head">
+          <span class="section-label" data-i18n="form_label">Gửi tin nhắn trực tiếp tới Gmail</span>
+          <span class="live-badge">Gmail Live</span>
+        </div>
+
+        <form id="realEmailForm" class="form-grid" novalidate>
+          <!-- Anti-spam honeypot -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="field">
+            <label for="senderName" data-i18n="lbl_name">Họ và tên</label>
+            <input id="senderName" name="name" type="text" placeholder="Nhập tên của bạn" required />
+          </div>
+          <div class="field">
+            <label for="senderEmail" data-i18n="lbl_email">Email của bạn</label>
+            <input id="senderEmail" name="email" type="email" placeholder="email@example.com" required />
+          </div>
+          <div class="field full">
+            <label for="targetEmail" data-i18n="lbl_target">Hộp thư nhận</label>
+            <select id="targetEmail">
+              <option value="datnguyen632009@gmail.com">datnguyen632009@gmail.com (Email chính)</option>
+              <option value="datnttd01666@gmail.com">datnttd01666@gmail.com (Email phụ)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="senderMsg" data-i18n="lbl_msg">Nội dung tin nhắn</label>
+            <textarea id="senderMsg" name="message" placeholder="Chào Đạt, mình muốn nhắn..." required></textarea>
+          </div>
+
+          <!-- Inline status banner (success / fallback) -->
+          <div id="formStatus" class="form-status field full" style="display:none;"></div>
+
+          <div class="field full">
+            <button type="submit" id="submitBtn" class="btn-primary" style="width: 100%; justify-content: center;">
+              <span class="spinner" id="submitSpinner" style="display:none;"></span>
+              <span id="submitText" data-i18n="btn_send">Gửi thẳng về Gmail</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Nguyễn Tiến Đạt • <span data-i18n="footer_tip">Nhấn</span> <kbd>Ctrl</kbd> + <kbd>K</kbd> <span data-i18n="footer_tip2">để mở tìm kiếm nhanh</span>
+    </footer>
+  </div>
+
+  <!-- Floating Glass Dock -->
+  <nav class="floating-dock" aria-label="Điều hướng nhanh">
+    <a href="#profile" class="dock-item active" data-section="profile">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Hồ sơ</span>
+    </a>
+    <a href="#socials" class="dock-item" data-section="socials">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <span>MXH</span>
+    </a>
+    <a href="#bank" class="dock-item" data-section="bank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>MB Bank</span>
+    </a>
+    <a href="#contact" class="dock-item" data-section="contact">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Gmail</span>
+    </a>
+    <button type="button" class="dock-item dock-accent" id="dockQrBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3v1h-3zm-4 4h1v3h-1z"/></svg>
+      <span>QR</span>
+    </button>
+  </nav>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="qr-modal-box">
+      <div class="qr-tabs">
+        <button type="button" class="qr-tab active" data-tab="bank">VietQR MB Bank</button>
+        <button type="button" class="qr-tab" data-tab="page">QR Trang Web</button>
+      </div>
+
+      <div id="tabBank" class="qr-pane active">
+        <div class="qr-bank-header">
+          <div class="bank-logo-badge small">
+            <img src="https://cdn.vietqr.io/img/MB.png" alt="MB Bank" class="mb-logo-img" />
+          </div>
+          <div>
+            <h3>Chuyển khoản MB Bank</h3>
+            <p class="muted-hint">STK: <strong>0914340309</strong> • NGUYEN TIEN DAT</p>
+          </div>
+        </div>
+
+        <div class="qr-frame" id="qrFrame">
+          <img id="bankQrImg" alt="VietQR MB Bank 0914340309" />
+        </div>
+
+        <div class="preset-amounts">
+          <button type="button" class="preset-btn" data-amount="50000">50K</button>
+          <button type="button" class="preset-btn" data-amount="100000">100K</button>
+          <button type="button" class="preset-btn" data-amount="200000">200K</button>
+          <button type="button" class="preset-btn" data-amount="500000">500K</button>
+        </div>
+
+        <div class="qr-inputs">
+          <div class="qr-input-group">
+            <label for="qrAmount">Số tiền (VNĐ)</label>
+            <input id="qrAmount" type="text" inputmode="numeric" placeholder="VD: 100.000 (tùy chọn)" />
+          </div>
+          <div class="qr-input-group">
+            <label for="qrNote">Nội dung chuyển khoản</label>
+            <input id="qrNote" type="text" maxlength="50" placeholder="VD: Chuyen khoan cho Dat..." />
+          </div>
+        </div>
+
+        <div class="qr-actions">
+          <button type="button" class="btn-primary" id="updateQrBtn" style="flex: 1; justify-content: center;">Cập nhật QR</button>
+          <button type="button" class="btn-secondary" id="downloadQrBtn">Tải QR</button>
+          <button type="button" class="btn-secondary" data-copy="0914340309">Copy STK</button>
+        </div>
+        <button type="button" class="close-link-btn" id="closeQr">Đóng cửa sổ</button>
+      </div>
+
+      <div id="tabPage" class="qr-pane">
+        <h3>Quét mở trang liên hệ</h3>
+        <p class="muted-hint">Chia sẻ nhanh trang cá nhân qua điện thoại</p>
+        <div class="qr-frame">
+          <img id="pageQrImg" alt="QR Trang liên hệ" />
+        </div>
+        <button type="button" class="btn-secondary" id="closeQr2" style="width: 100%; justify-content: center;">Đóng lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="cmd-box">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdInput" placeholder="Tìm mạng xã hội, mở QR MB Bank, sao chép SĐT..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
