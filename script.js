@@ -507,12 +507,13 @@ document.getElementById("closeQr").addEventListener("click", () => qrModal.class
 document.getElementById("closeQr2").addEventListener("click", () => qrModal.classList.remove("open"));
 qrModal.addEventListener("click", (e) => { if (e.target === qrModal) qrModal.classList.remove("open"); });
 
-// 13. Gửi Gmail thật 100% qua FormSubmit AJAX + Dự phòng Mailto
-const formEl = document.getElementById("realEmailForm");
-const formStatus = document.getElementById("formStatus");
-const submitBtn = document.getElementById("submitBtn");
+// 13. Gửi Gmail thật qua Web3Forms (FormData) + Dự phòng Mailto
+const WEB3FORMS_ACCESS_KEY = "a8abc3a9-1e98-4bce-af97-2ecfcb311e31";
+const form = document.getElementById("form");
+const submitBtn = form.querySelector('button[type="submit"]');
 const submitText = document.getElementById("submitText");
 const submitSpinner = document.getElementById("submitSpinner");
+const formStatus = document.getElementById("formStatus");
 
 function showFormStatus(type, html) {
   formStatus.className = `form-status field full ${type}`;
@@ -520,9 +521,10 @@ function showFormStatus(type, html) {
   formStatus.style.display = "block";
 }
 
-formEl.addEventListener("submit", async (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const d = dict[currentLang];
+
   const name = document.getElementById("senderName").value.trim();
   const email = document.getElementById("senderEmail").value.trim();
   const target = document.getElementById("targetEmail").value;
@@ -540,43 +542,46 @@ formEl.addEventListener("submit", async (e) => {
     return;
   }
 
+  document.getElementById("formSubject").value = `[Contact Hub] New message from ${name} -> ${target}`;
+
+  const formData = new FormData(form);
+  formData.set("access_key", WEB3FORMS_ACCESS_KEY);
+  formData.set("from_name", name);
+  formData.set("replyto", email);
+
+  const originalText = submitText ? submitText.textContent : submitBtn.textContent;
   submitBtn.disabled = true;
-  submitSpinner.style.display = "inline-block";
-  submitText.textContent = d.btn_sending;
+  if (submitSpinner) submitSpinner.style.display = "inline-block";
+  if (submitText) submitText.textContent = d.btn_sending;
   formStatus.style.display = "none";
 
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
 
-    const res = await fetch(`https://formsubmit.co/ajax/${target}`, {
+    const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
-        name,
-        email,
-        _replyto: email,
-        message,
-        _subject: `[Contact Hub] New message from ${name}`,
-        _template: "table",
-        _captcha: "false"
-      })
+      body: formData,
+      signal: controller.signal
     });
     clearTimeout(timer);
 
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.success === "false") throw new Error("SendFailed");
+    const data = await response.json().catch(() => ({}));
 
-    formEl.reset();
-    showFormStatus("success", `${d.form_success} <strong>${target}</strong>! ${d.form_success_sub}`);
-    showToast(`${d.form_success} ${target}!`);
+    if (response.ok && data.success) {
+      form.reset();
+      showFormStatus("success", `${d.form_success} <strong>${target}</strong>! ${d.form_success_sub}`);
+      showToast(`${d.form_success} ${target}!`);
+    } else {
+      const errMsg = data.message || d.form_fail;
+      showFormStatus("error", `${errMsg} <a href="${mailtoUrl}">${d.form_fail_link}</a>.`);
+    }
   } catch {
     showFormStatus("error", `${d.form_fail} <a href="${mailtoUrl}">${d.form_fail_link}</a>.`);
   } finally {
     submitBtn.disabled = false;
-    submitSpinner.style.display = "none";
-    submitText.textContent = dict[currentLang].btn_send;
+    if (submitSpinner) submitSpinner.style.display = "none";
+    if (submitText) submitText.textContent = originalText;
   }
 });
 

@@ -315,16 +315,17 @@
         </div>
       </section>
 
-      <!-- 6. Bulletproof Real Gmail Form -->
+      <!-- 6. Web3Forms Real Gmail Form -->
       <section id="contact" class="card spotlight reveal-on-scroll col-span-7">
         <div class="card-head">
           <span class="section-label" data-i18n="form_label">Gửi tin nhắn trực tiếp tới Gmail</span>
-          <span class="live-badge">Gmail Live</span>
+          <span class="live-badge">Web3Forms Live</span>
         </div>
 
-        <form id="realEmailForm" class="form-grid" novalidate>
-          <!-- Anti-spam honeypot -->
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <form id="form" action="https://api.web3forms.com/submit" method="POST" class="form-grid" novalidate>
+          <input type="hidden" name="access_key" value="a8abc3a9-1e98-4bce-af97-2ecfcb311e31" />
+          <input type="hidden" name="subject" id="formSubject" value="[Contact Hub] New message" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
 
           <div class="field">
             <label for="senderName" data-i18n="lbl_name">Họ và tên</label>
@@ -336,7 +337,7 @@
           </div>
           <div class="field full">
             <label for="targetEmail" data-i18n="lbl_target">Hộp thư nhận</label>
-            <select id="targetEmail">
+            <select id="targetEmail" name="target_inbox">
               <option value="datnguyen632009@gmail.com">datnguyen632009@gmail.com (Email chính)</option>
               <option value="datnttd01666@gmail.com">datnttd01666@gmail.com (Email phụ)</option>
             </select>
@@ -346,11 +347,10 @@
             <textarea id="senderMsg" name="message" placeholder="Chào Đạt, mình muốn nhắn..." required></textarea>
           </div>
 
-          <!-- Inline status banner (success / fallback) -->
           <div id="formStatus" class="form-status field full" style="display:none;"></div>
 
           <div class="field full">
-            <button type="submit" id="submitBtn" class="btn-primary" style="width: 100%; justify-content: center;">
+            <button type="submit" id="submitBtn" class="btn-primary shimmer-btn" style="width: 100%; justify-content: center;">
               <span class="spinner" id="submitSpinner" style="display:none;"></span>
               <span id="submitText" data-i18n="btn_send">Gửi thẳng về Gmail</span>
             </button>
